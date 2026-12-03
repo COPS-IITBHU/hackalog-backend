@@ -20,6 +20,11 @@ class Hackathon(models.Model):
     max_team_size = models.IntegerField(default=10)
     slug = models.SlugField(unique=True)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=["start", "end"], name="hackathon_start_end_idx"),
+        ]
+
     @property
     def status(self):
         current_date = timezone.now()
@@ -66,6 +71,11 @@ class Submission(models.Model):
     submission_url = models.URLField(max_length=200)
     review = models.TextField(blank=True)
     description = models.TextField(default="No description provided")
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["hackathon", "team"], name="submission_hackathon_team_idx"),
+        ]
 
     def __str__(self):
         return f'{self.team.name}\'s Submission'
